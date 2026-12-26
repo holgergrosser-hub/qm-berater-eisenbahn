@@ -1296,7 +1296,7 @@
   <div class="container">
     <div class="section-label" style="display:flex;justify-content:center;margin-bottom:12px;">SOFORT-ANGEBOT</div>
     <h2 style="text-align:center;margin-bottom:8px;">Ihr Angebot — sofort &amp; kostenlos</h2>
-    <p style="text-align:center;color:var(--text-secondary);font-size:16px;max-width:540px;margin:0 auto 40px;">Paket wählen, Daten eingeben — Ihr Angebot kommt direkt per E-Mail. Kein Gespräch vorher nötig.</p>
+    <p style="text-align:center;color:var(--text-secondary);font-size:16px;max-width:540px;margin:0 auto 40px;">Preis ansehen, Angebot anfordern — es kommt direkt per E-Mail. Kein Gespräch vorher nötig.</p>
 
     <div id="kalkulator" style="max-width:640px;margin:0 auto;">
 
@@ -1337,43 +1337,12 @@
         </div>
       </div>
 
-      <!-- STEP 2: Kontaktdaten -->
-      <div class="kalk-label" style="margin-top:28px;margin-bottom:16px;">Wohin soll das Angebot?</div>
-      <div id="kalk-form">
-        <div class="kalk-field">
-          <label class="kalk-field-label">Firmenname *</label>
-          <input type="text" id="k-firma" class="kalk-input" placeholder="Ihr Unternehmen GmbH" required>
-        </div>
-        <div class="kalk-field">
-          <label class="kalk-field-label">Ansprechpartner *</label>
-          <input type="text" id="k-name" class="kalk-input" placeholder="Vor- und Nachname" required>
-        </div>
-        <div class="kalk-field">
-          <label class="kalk-field-label">E-Mail *</label>
-          <input type="email" id="k-email" class="kalk-input" placeholder="ihre@email.de" required>
-          <div class="kalk-field-hint">📄 Ihr Angebot als PDF — direkt in Ihrem Postfach</div>
-        </div>
-        <div class="kalk-field">
-          <label class="kalk-field-label">Telefon <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
-          <input type="tel" id="k-tel" class="kalk-input" placeholder="+49 ...">
-        </div>
-        <button class="kalk-submit" id="kalk-btn" onclick="submitKalkulator()">
-          Jetzt Angebot anfordern — kostenlos
-        </button>
-        <div class="kalk-trust-row">
-          <span>✅ Kostenlos &amp; unverbindlich</span>
-          <span>📬 Angebot sofort per E-Mail</span>
-          <span>🏅 30 Jahre Erfahrung · 1.000+ Audits</span>
-        </div>
-      </div>
-
-      <!-- SUCCESS STATE -->
-      <div id="kalk-success" style="display:none;text-align:center;padding:40px 24px;">
-        <div style="font-size:48px;margin-bottom:16px;">✅</div>
-        <h3 style="font-family:'Syne',sans-serif;color:var(--text-primary);margin-bottom:12px;">Ihr Angebot ist unterwegs!</h3>
-        <p style="color:var(--text-secondary);font-size:15px;margin-bottom:24px;">Es landet gleich in Ihrem Postfach.<br>Bitte prüfen Sie ggf. auch den Spam-Ordner.</p>
-        <p style="font-size:14px;color:var(--text-secondary)"><strong style="color:var(--rail-gold)">Holger Grosser</strong> · QMBerater.info<br>
-        <a href="tel:091149522541" style="color:var(--rail-gold)">0911-49522541</a></p>
+      <!-- Angebot: Weiterleitung auf das zentrale Angebotsformular -->
+      <a class="kalk-submit" href="https://angebot.qmberater.info/">Jetzt Angebot anfordern — kostenlos</a>
+      <div class="kalk-trust-row">
+        <span>✅ Kostenlos &amp; unverbindlich</span>
+        <span>📬 Angebot sofort per E-Mail</span>
+        <span>🏅 30 Jahre Erfahrung · 1.000+ Audits</span>
       </div>
 
     </div><!-- /kalkulator -->
@@ -1510,40 +1479,12 @@
     font-weight: 500;
   }
 
-  /* Formularfelder */
-  .kalk-field { margin-bottom: 16px; }
-  .kalk-field-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    color: #3a4252;
-    margin-bottom: 6px;
-    font-family: 'Syne', sans-serif;
-  }
   .kalk-field-hint { font-size: 12px; color: #8a93a2; margin-top: 5px; }
-  .kalk-input {
-    width: 100%;
-    background: #f8f9fb;
-    border: 1px solid #dde1e8;
-    border-radius: var(--radius);
-    padding: 12px 16px;
-    font-size: 15px;
-    color: #1a1a2e;
-    font-family: inherit;
-    transition: border-color .2s, box-shadow .2s;
-    outline: none;
-  }
-  .kalk-input:focus {
-    border-color: var(--rail-gold);
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(212,160,23,.15);
-  }
-  .kalk-input::placeholder { color: #b0b8c8; }
-  .kalk-input.error { border-color: var(--rail-rust); background: #fff8f8; }
-
   /* Submit-Button */
   .kalk-submit {
-    width: 100%;
+    display: block;
+    text-align: center;
+    text-decoration: none;
     background: var(--rail-gold);
     color: #0d1117;
     border: none;
@@ -1553,17 +1494,17 @@
     font-size: 16px;
     font-weight: 800;
     cursor: pointer;
-    margin-top: 8px;
+    margin-top: 28px;
     transition: background .2s, transform .15s, box-shadow .2s;
     letter-spacing: .02em;
   }
   .kalk-submit:hover {
+    text-decoration: none;
     background: var(--rail-amber);
     transform: translateY(-1px);
     box-shadow: 0 4px 16px rgba(212,160,23,.35);
   }
   .kalk-submit:active { transform: translateY(0); }
-  .kalk-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 
   /* Trust-Zeile */
   .kalk-trust-row {
@@ -1575,11 +1516,6 @@
     font-size: 12px;
     color: #7a8499;
   }
-
-  /* Success-State im hellen Container */
-  #kalk-success { color: #1a1a2e; }
-  #kalk-success h3 { color: #1a1a2e; }
-  #kalk-success p { color: #5a6272; }
 </style>
 
 <!-- CTA SECTION -->
@@ -1668,79 +1604,6 @@
 </footer>
 
 <script>
-// ===== KALKULATOR =====
-let selectedPkg = { name: 'ISO 9001 Zertifizierung', price: 2900, bafa: 1450 };
-
-function submitKalkulator() {
-  const firma = document.getElementById('k-firma');
-  const name = document.getElementById('k-name');
-  const email = document.getElementById('k-email');
-  let valid = true;
-
-  [firma, name, email].forEach(f => {
-    f.classList.remove('error');
-    if (!f.value.trim()) { f.classList.add('error'); valid = false; }
-  });
-  if (!valid) { return; }
-
-  const emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-  if (!emailRe.test(email.value)) { email.classList.add('error'); return; }
-
-  const btn = document.getElementById('kalk-btn');
-  btn.disabled = true;
-  btn.textContent = 'Wird gesendet…';
-
-  // Build mailto as fallback + show success
-  const subject = encodeURIComponent('ISO 9001 Angebot: ' + firma.value + ' — ' + selectedPkg.name);
-  const body = encodeURIComponent(
-    'Angebot für: ' + firma.value + '\n' +
-    'Ansprechpartner: ' + name.value + '\n' +
-    'E-Mail: ' + email.value + '\n' +
-    (document.getElementById('k-tel').value ? 'Telefon: ' + document.getElementById('k-tel').value + '\n' : '') +
-    '\nPaket: ' + selectedPkg.name + '\n' +
-    'Preis: ab ' + selectedPkg.price.toLocaleString('de-DE') + ' € netto\n' +
-    'BAFA-Förderung: ab ' + selectedPkg.bafa.toLocaleString('de-DE') + ' €\n' +
-    'Branche: Eisenbahnpersonal-Dienstleistungen'
-  );
-
-  // Submit to angebot.qmberater.info via hidden form (POST to their form handler)
-  // or fallback to mailto
-  try {
-    const form = document.createElement('form');
-    form.method = 'POST';
-    form.action = 'https://angebot.qmberater.info/';
-    form.target = '_blank';
-    const fields = {
-      firma: firma.value,
-      name: name.value,
-      email: email.value,
-      tel: document.getElementById('k-tel').value,
-      paket: selectedPkg.name,
-      preis: selectedPkg.price,
-      branche: 'Eisenbahnpersonal-Dienstleistungen'
-    };
-    Object.keys(fields).forEach(k => {
-      const i = document.createElement('input');
-      i.type = 'hidden'; i.name = k; i.value = fields[k];
-      form.appendChild(i);
-    });
-    document.body.appendChild(form);
-    form.submit();
-    document.body.removeChild(form);
-  } catch(e) {}
-
-  // Also open mailto as reliable fallback
-  setTimeout(() => {
-    window.location.href = 'mailto:info@onlinecert.info?subject=' + subject + '&body=' + body;
-  }, 400);
-
-  // Show success state
-  setTimeout(() => {
-    document.getElementById('kalk-form').style.display = 'none';
-    document.getElementById('kalk-success').style.display = 'block';
-  }, 800);
-}
-
 // ===== FAQ ACCORDION =====
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
