@@ -1304,10 +1304,10 @@
       <div id="step-size" class="kalk-step">
         <div class="kalk-label">Ihr Paket</div>
         <div class="kalk-packages" style="grid-template-columns:1fr;max-width:320px;margin:0 auto;">
-          <div class="kalk-pkg active" data-pkg="standard" data-price="3500" data-bafa="1050" style="cursor:default;">
+          <div class="kalk-pkg active" data-pkg="standard" data-price="2900" data-bafa="1450" style="cursor:default;">
             <div class="pkg-icon">🚆</div>
             <div class="pkg-name">ISO 9001 Zertifizierung</div>
-            <div class="pkg-price">3.500 €</div>
+            <div class="pkg-price">ab 2.900 €</div>
           </div>
         </div>
       </div>
@@ -1323,12 +1323,13 @@
           <span class="kalk-sum-val">ISO 9001:2015</span>
         </div>
         <div class="kalk-sum-row kalk-sum-main">
-          <span class="kalk-sum-label">Gesamtpreis:</span>
-          <span class="kalk-sum-price" id="sum-price">3.500 € netto</span>
+          <span class="kalk-sum-label">Preis:</span>
+          <span class="kalk-sum-price" id="sum-price">ab 2.900 € netto</span>
         </div>
+        <div class="kalk-field-hint">Festpreis nach Betriebsgröße: 2.900 € bis 2 Mitarbeiter, 3.900 € bei 3 bis 10 und 5.900 € bei 11 bis 50 Mitarbeitern.</div>
         <div class="kalk-bafa" id="kalk-bafa">
           <span class="bafa-icon">💶</span>
-          <span>Sie erhalten bis zu <strong id="bafa-amount">1.750 €</strong> von der BAFA zurück</span>
+          <span>Förderfähige Betriebe erhalten ab <strong id="bafa-amount">1.450 €</strong> von der BAFA zurück</span>
         </div>
         <div class="kalk-bafa-berater">
           <span>✅</span>
@@ -1668,7 +1669,7 @@
 
 <script>
 // ===== KALKULATOR =====
-let selectedPkg = { name: 'ISO 9001 Zertifizierung', price: 3500, bafa: 1750 };
+let selectedPkg = { name: 'ISO 9001 Zertifizierung', price: 2900, bafa: 1450 };
 
 function submitKalkulator() {
   const firma = document.getElementById('k-firma');
@@ -1697,8 +1698,8 @@ function submitKalkulator() {
     'E-Mail: ' + email.value + '\n' +
     (document.getElementById('k-tel').value ? 'Telefon: ' + document.getElementById('k-tel').value + '\n' : '') +
     '\nPaket: ' + selectedPkg.name + '\n' +
-    'Preis: ' + selectedPkg.price.toLocaleString('de-DE') + ' € netto\n' +
-    'BAFA-Förderung: bis zu ' + selectedPkg.bafa.toLocaleString('de-DE') + ' €\n' +
+    'Preis: ab ' + selectedPkg.price.toLocaleString('de-DE') + ' € netto\n' +
+    'BAFA-Förderung: ab ' + selectedPkg.bafa.toLocaleString('de-DE') + ' €\n' +
     'Branche: Eisenbahnpersonal-Dienstleistungen'
   );
 
